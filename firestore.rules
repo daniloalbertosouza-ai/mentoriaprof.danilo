@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    // Troque pelo e-mail do mentor criado em Authentication > Usuários.
+    function isMentor() {
+      return signedIn()
+        && request.auth.token.firebase.sign_in_provider == 'password'
+        && request.auth.token.email == 'mentor@seudominio.com';
+    }
+
+    // O ID do documento do aluno é o SHA-256 do e-mail: só lê quem conhece o e-mail; listar tudo é só do mentor.
+    match /artifacts/{appId}/public/data/mentorados/{studentId} {
+      allow get: if signedIn();
+      allow list, delete: if isMentor();
+      allow create: if signedIn();
+      allow update: if isMentor() || (signedIn() &&
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['studyMinutes', 'questionsTotal', 'questionsCorrect', 'questionsWrong', 'notes', 'edital', 'tasks']));
+    }
+
+    match /artifacts/{appId}/public/data/questoes_banco/{questionId} {
+      allow read: if signedIn();
+      allow write: if isMentor();
+    }
+  }
+}

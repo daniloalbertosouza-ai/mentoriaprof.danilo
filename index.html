@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentoria Elite | Plataforma de Alta Performance & Acompanhamento</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans min-h-screen flex flex-col selection:bg-indigo-600 selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- BARRA DE NAVEGAÇÃO SUPERIOR                                           -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-navy-950/95 backdrop-blur-md border-b border-white/10 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <!-- Marca -->
+            <button type="button" onclick="switchMainView('landing')" class="flex items-center gap-2.5 text-left group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-navy-950 flex items-center justify-center font-extrabold shadow-md group-hover:scale-105 transition-transform">
+                    <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <span class="font-display font-extrabold text-base sm:text-lg tracking-tight block leading-none">Mentoria<span class="text-amber-400">Elite</span></span>
+                    <span class="text-[10px] text-slate-400 uppercase tracking-widest hidden sm:inline">Alta Performance</span>
+                </div>
+            </button>
+
+            <!-- Navegação Principal -->
+            <nav class="flex items-center gap-1 sm:gap-2 bg-white/5 p-1 rounded-2xl border border-white/10 overflow-x-auto max-w-full">
+                <button type="button" id="nav-btn-landing" onclick="switchMainView('landing')"
+                    class="nav-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-indigo-600 text-white shadow-sm">
+                    Inscrição
+                </button>
+                <button type="button" id="nav-btn-student" onclick="switchMainView('student')"
+                    class="nav-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-300 hover:text-white">
+                    Área do Aluno
+                </button>
+                <button type="button" id="nav-btn-questions" onclick="switchMainView('questions')"
+                    class="nav-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-300 hover:text-white flex items-center gap-1.5">
+                    <i data-lucide="help-circle" class="w-3.5 h-3.5 text-amber-400"></i>
+                    <span>Questões</span>
+                </button>
+                <button type="button" id="nav-btn-mentor" onclick="switchMainView('mentor')"
+                    class="nav-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-300 hover:text-white flex items-center gap-1.5">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i>
+                    <span>Painel do Mentor</span>
+                </button>
+            </nav>
+
+            <!-- Status de Conexão -->
+            <div id="connection-status-container" class="hidden md:flex items-center">
+                <span id="connection-status-text" class="text-xs text-slate-400">Conectando...</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- VISÃO 1: LANDING PAGE & INSCRIÇÃO DO ALUNO (HEADLINE)                 -->
+    <!-- ===================================================================== -->
+    <main id="view-landing" class="flex-grow animate-fade-in">
+        <!-- Hero Section com Headline de Conversão + Formulário -->
+        <section class="relative bg-navy-950 text-white overflow-hidden py-12 sm:py-20 border-b border-white/10">
+            <!-- Efeito Decorativo de Fundo Animado -->
+            <div class="absolute inset-0 pointer-events-none overflow-hidden">
+                <div class="animate-float absolute -top-24 -left-24 w-96 h-96 rounded-full bg-indigo-600/25 blur-3xl"></div>
+                <div class="animate-float-delayed absolute top-1/2 -right-24 w-96 h-96 rounded-full bg-amber-500/20 blur-3xl"></div>
+                <div class="animate-float absolute bottom-0 left-1/3 w-72 h-72 rounded-full bg-emerald-500/15 blur-3xl"></div>
+            </div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    
+                    <!-- Coluna Esquerda: Headline & Proposta de Valor -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-wider shadow-sm animate-pulse">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                            <span>Vagas Abertas • Acompanhamento Individualizado</span>
+                        </div>
+
+                        <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight leading-[1.12]">
+                            Saia da estagnação e conquiste sua <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-emerald-400 bg-animated-gradient">aprovação com direção clara</span> e metas semanais.
+                        </h1>
+
+                        <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                            Chega de estudar sem saber se está evoluindo. Na nossa mentoria, você recebe um diagnóstico real, cronograma ajustado à sua rotina, metas práticas e acompanhamento direto do mentor semana após semana.
+                        </p>
+
+                        <!-- Pilares Rápidos -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                            <div class="bg-white/5 border border-white/10 rounded-2xl p-4 backdrop-blur-sm card-hover hover:border-amber-400/40">
+                                <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center mb-2.5">
+                                    <i data-lucide="target" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="font-display font-bold text-sm text-white">Plano Sob Medida</h3>
+                                <p class="text-xs text-slate-400 mt-1">Roteiro adaptado ao seu nível e horas livres.</p>
+                            </div>
+                            <div class="bg-white/5 border border-white/10 rounded-2xl p-4 backdrop-blur-sm card-hover hover:border-emerald-400/40">
+                                <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-2.5">
+                                    <i data-lucide="trending-up" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="font-display font-bold text-sm text-white">Evolução Medida</h3>
+                                <p class="text-xs text-slate-400 mt-1">Painel individual com notas, metas e percentual.</p>
+                            </div>
+                            <div class="bg-white/5 border border-white/10 rounded-2xl p-4 backdrop-blur-sm card-hover hover:border-indigo-400/40">
+                                <div class="w-9 h-9 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center mb-2.5">
+                                    <i data-lucide="message-square-heart" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="font-display font-bold text-sm text-white">Feedback Direto</h3>
+                                <p class="text-xs text-slate-400 mt-1">Correção de rota contínua pelo seu mentor.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna Direita: Card de Cadastro do Aluno -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200/80 card-hover">
+                            <div class="mb-6">
+                                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md">Passo 1 de 1</span>
+                                <h2 class="font-display text-2xl font-extrabold text-navy-900 mt-2">Garanta sua vaga na Mentoria</h2>
+                                <p class="text-sm text-slate-500 mt-1">Preencha seus dados abaixo para criar sua ficha de acompanhamento.</p>
+                            </div>
+
+                            <form id="student-registration-form" class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Nome Completo *</label>
+                                    <input type="text" id="reg-name" required placeholder="Ex.: Ana Paula Silva"
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 outline-none text-sm transition-all">
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">E-mail de Acesso *</label>
+                                        <input type="email" id="reg-email" required placeholder="seu@email.com"
+                                            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 outline-none text-sm transition-all">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">WhatsApp *</label>
+                                        <input type="tel" id="reg-whatsapp" required placeholder="(88) 99999-9999"
+                                            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 outline-none text-sm transition-all">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Objetivo Principal *</label>
+                                        <input type="text" id="reg-goal" required placeholder="Ex.: Concurso / OAB / ENEM"
+                                            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 outline-none text-sm transition-all">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Nível Atual</label>
+                                        <select id="reg-level" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 outline-none text-sm bg-white transition-all">
+                                            <option value="Iniciante">Iniciante (Começando agora)</option>
+                                            <option value="Intermediário">Intermediário (Já estuda há meses)</option>
+                                            <option value="Avançado">Avançado (Foco em reta final)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Principais Dificuldades</label>
+                                    <textarea id="reg-difficulties" rows="2" placeholder="Ex.: Falta de organização, dificuldade em interpretar questões..."
+                                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 outline-none text-sm transition-all"></textarea>
+                                </div>
+
+                                <button type="submit" id="btn-submit-registration"
+                                    class="btn-bounce w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-navy-900 via-indigo-900 to-navy-900 bg-animated-gradient hover:from-indigo-700 hover:to-indigo-600 text-white font-bold text-sm sm:text-base shadow-lg shadow-navy-900/20 flex items-center justify-center gap-2">
+                                    <span>Concluir Cadastro e Iniciar Mentoria</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Metodologia em 3 Passos -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-indigo-600">Como Funciona</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900 mt-2">Uma jornada guiada do zero à aprovação</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm card-hover">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 font-display font-extrabold text-xl flex items-center justify-center mb-4">01</div>
+                    <h3 class="font-display font-bold text-lg text-navy-900">Diagnóstico & Edital Verticalizado</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">Mapeamos cada tópico do seu edital e organizamos seu ciclo de teoria, revisão e bateria de questões.</p>
+                </div>
+                <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm card-hover">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 font-display font-extrabold text-xl flex items-center justify-center mb-4">02</div>
+                    <h3 class="font-display font-bold text-lg text-navy-900">Execução com Cronômetro & Métricas</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">Registre suas horas líquidas, resolva questões comentadas e acompanhe seu percentual de acertos em tempo real.</p>
+                </div>
+                <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm card-hover">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 font-display font-extrabold text-xl flex items-center justify-center mb-4">03</div>
+                    <h3 class="font-display font-bold text-lg text-navy-900">Ajuste de Rota pelo Mentor</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">Seu mentor acompanha cada indicador no painel exclusivo e envia feedbacks e novas metas semanais.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VISÃO 2: ÁREA DO ALUNO (ESTUDOS, CRONÔMETRO, EDITAL & ANOTAÇÕES)      -->
+    <!-- ===================================================================== -->
+    <main id="view-student" class="hidden flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 animate-fade-in">
+        <!-- Barra de Busca / Identificação do Aluno -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm mb-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h1 class="font-display text-2xl font-extrabold text-navy-900">Área de Estudos do Aluno</h1>
+                    <p class="text-sm text-slate-500">Digite seu e-mail cadastrado para carregar suas metas, cronômetro, edital e estatísticas.</p>
+                </div>
+
+                <form id="student-lookup-form" class="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto">
+                    <input type="email" id="lookup-email-input" required placeholder="Digite seu e-mail cadastrado..."
+                        class="px-4 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 outline-none text-sm min-w-[260px]">
+                    <button type="submit" class="btn-bounce px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-indigo-600 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm">
+                        <i data-lucide="search" class="w-4 h-4"></i>
+                        <span>Acessar Meu Painel</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Estado Vazio (Quando nenhum aluno foi carregado) -->
+        <div id="student-empty-state" class="bg-white rounded-3xl p-12 text-center border border-dashed border-slate-300">
+            <div class="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="user-check" class="w-8 h-8"></i>
+            </div>
+            <h2 class="font-display text-xl font-bold text-navy-900">Identifique-se para abrir seu ambiente de estudos</h2>
+            <p class="text-sm text-slate-500 max-w-md mx-auto mt-2">
+                Informe o e-mail utilizado na inscrição acima ou <button type="button" onclick="switchMainView('landing')" class="text-indigo-600 font-bold underline">faça seu cadastro agora</button>.
+            </p>
+        </div>
+
+        <!-- Conteúdo do Aluno Carregado -->
+        <div id="student-dashboard-content" class="hidden space-y-8 animate-fade-in">
+            
+            <!-- Cabeçalho da Ficha do Aluno & Barra de Evolução -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-6">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <h2 id="st-view-name" class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900">Nome do Aluno</h2>
+                            <span id="st-view-status" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">Em Andamento</span>
+                            <span id="st-view-level" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">Intermediário</span>
+                        </div>
+                        <p id="st-view-goal" class="text-sm text-slate-600 mt-1.5 font-medium">Objetivo: Concurso Público</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="bg-slate-50 px-4 py-2.5 rounded-2xl border border-slate-200/70 text-center">
+                            <span class="block text-[11px] font-bold uppercase text-slate-400">Evolução Geral</span>
+                            <span id="st-view-progress-pct" class="font-display text-xl font-extrabold text-indigo-600">0%</span>
+                        </div>
+                        <div class="bg-slate-50 px-4 py-2.5 rounded-2xl border border-slate-200/70 text-center">
+                            <span class="block text-[11px] font-bold uppercase text-slate-400">Tempo Líquido</span>
+                            <span id="st-view-total-hours" class="font-display text-xl font-extrabold text-navy-900">0h 00m</span>
+                        </div>
+                        <div class="bg-slate-50 px-4 py-2.5 rounded-2xl border border-slate-200/70 text-center">
+                            <span class="block text-[11px] font-bold uppercase text-slate-400">Rendimento Questões</span>
+                            <span id="st-view-q-accuracy" class="font-display text-xl font-extrabold text-emerald-600">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barra de Progresso -->
+                <div>
+                    <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200/60">
+                        <div id="st-view-progress-bar" class="progress-shimmer h-full bg-gradient-to-r from-indigo-600 via-emerald-500 to-amber-400 rounded-full transition-all duration-700" style="width: 0%"></div>
+                    </div>
+                    <p id="st-view-difficulties" class="text-xs text-slate-500 italic mt-3 bg-slate-50 p-3 rounded-xl border border-slate-100"></p>
+                </div>
+            </div>
+
+            <!-- Grid Principal: Cronômetro + Métricas de Questões / Anotações -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Coluna Esquerda (5 cols): Cronômetro de Estudo Líquido -->
+                <div class="lg:col-span-5 bg-navy-900 text-white rounded-3xl p-6 sm:p-7 shadow-xl border border-white/10 flex flex-col justify-between space-y-6">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-400">
+                                <i data-lucide="timer" class="w-4 h-4"></i>
+                                <span>Cronômetro Líquido</span>
+                            </span>
+                            <span class="text-xs text-slate-400">Foco Total</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold mt-1">Sessão de Estudo Atual</h3>
+
+                        <div class="mt-4">
+                            <label class="block text-xs text-slate-400 mb-1">Disciplina / Assunto da Sessão</label>
+                            <input type="text" id="timer-subject-input" placeholder="Ex.: Direito Constitucional - Art. 5º"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-sm outline-none focus:border-amber-400">
+                        </div>
+                    </div>
+
+                    <!-- Display Digital -->
+                    <div id="study-timer-box" class="bg-navy-950/80 border border-white/10 rounded-2xl py-8 px-4 text-center transition-all duration-300">
+                        <div id="study-timer-display" class="font-mono text-4xl sm:text-5xl font-extrabold tracking-wider text-amber-400 transition-transform duration-300">00:00:00</div>
+                        <p id="study-timer-status" class="text-xs text-slate-400 mt-2">Pronto para iniciar sessão</p>
+                    </div>
+
+                    <!-- Controles -->
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <button type="button" id="btn-timer-start" onclick="startStudyTimer()" class="btn-bounce py-3 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-md shadow-emerald-500/20">
+                            <i data-lucide="play" class="w-4 h-4"></i>
+                            <span>Iniciar</span>
+                        </button>
+                        <button type="button" id="btn-timer-pause" onclick="pauseStudyTimer()" class="btn-bounce py-3 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-md shadow-amber-500/20">
+                            <i data-lucide="pause" class="w-4 h-4"></i>
+                            <span>Pausar</span>
+                        </button>
+                        <button type="button" onclick="saveAndResetStudyTimer()" class="btn-bounce py-3 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-md shadow-indigo-600/20">
+                            <i data-lucide="save" class="w-4 h-4"></i>
+                            <span>Salvar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita (7 cols): Caderno de Anotações & Registro de Questões (Acertos/Erros/%) -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-sm space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-navy-900">Anotações & Desempenho de Questões</h3>
+                            <p class="text-xs text-slate-500">Registre seus resumos e acompanhe acertos, erros e porcentagem acumulada.</p>
+                        </div>
+                        <button type="button" onclick="switchMainView('questions')" class="btn-bounce self-start sm:self-auto px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center gap-1.5">
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            <span>Ir para Banco de Questões</span>
+                        </button>
+                    </div>
+
+                    <!-- Cards Resumo de Questões -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/70">
+                            <span class="text-[11px] font-bold uppercase text-slate-400 block">Total Feitas</span>
+                            <span id="st-q-total" class="font-display text-2xl font-extrabold text-navy-900">0</span>
+                        </div>
+                        <div class="bg-emerald-50/70 rounded-2xl p-3.5 border border-emerald-200/70">
+                            <span class="text-[11px] font-bold uppercase text-emerald-600 block">Acertos</span>
+                            <span id="st-q-correct" class="font-display text-2xl font-extrabold text-emerald-700">0</span>
+                        </div>
+                        <div class="bg-rose-50/70 rounded-2xl p-3.5 border border-rose-200/70">
+                            <span class="text-[11px] font-bold uppercase text-rose-600 block">Erros</span>
+                            <span id="st-q-wrong" class="font-display text-2xl font-extrabold text-rose-700">0</span>
+                        </div>
+                        <div class="bg-indigo-50/70 rounded-2xl p-3.5 border border-indigo-200/70">
+                            <span class="text-[11px] font-bold uppercase text-indigo-600 block">Aproveitamento</span>
+                            <span id="st-q-pct" class="font-display text-2xl font-extrabold text-indigo-700">0%</span>
+                        </div>
+                    </div>
+
+                    <!-- Lançamento Manual Rápido de Bateria Externa + Caderno de Anotações -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">+ Questões Feitas</label>
+                            <input type="number" id="manual-q-total" min="0" placeholder="Ex.: 20"
+                                class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-indigo-600">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">+ Acertos</label>
+                            <input type="number" id="manual-q-correct" min="0" placeholder="Ex.: 16"
+                                class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-emerald-600">
+                        </div>
+                        <div class="flex items-end">
+                            <button type="button" onclick="addManualQuestionBatch()" class="btn-bounce w-full py-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm">
+                                Somar Bateria
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="text-xs font-bold uppercase tracking-wider text-slate-600">Caderno de Anotações & Pontos de Atenção</label>
+                            <span id="notes-saved-badge" class="text-[11px] text-slate-400">Sincronizado</span>
+                        </div>
+                        <textarea id="student-notes-textarea" rows="4" placeholder="Anote aqui fórmulas, artigos importantes, erros recorrentes ou dúvidas para o mentor..."
+                            class="w-full p-3.5 rounded-2xl border border-slate-200 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 outline-none text-sm"></textarea>
+                        <div class="flex justify-end mt-2.5">
+                            <button type="button" onclick="saveStudentNotes()" class="btn-bounce px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-indigo-600 text-white font-bold text-xs sm:text-sm flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                                <span>Salvar Anotações</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edital Verticalizado Interativo -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Controle de Conteúdo</span>
+                        <h3 class="font-display text-xl sm:text-2xl font-extrabold text-navy-900">Edital Verticalizado</h3>
+                        <p class="text-xs text-slate-500">Marque Teoria, Revisão e Questões concluídas em cada tópico do seu edital.</p>
+                    </div>
+
+                    <div class="flex items-center gap-4 bg-slate-50 px-4 py-3 rounded-2xl border border-slate-200/70">
+                        <div>
+                            <span class="block text-[11px] font-bold uppercase text-slate-400">Cobertura do Edital</span>
+                            <span id="edital-coverage-pct" class="font-display text-xl font-extrabold text-emerald-600">0%</span>
+                        </div>
+                        <div class="w-28 h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                            <div id="edital-coverage-bar" class="h-full bg-emerald-500 transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Adicionar Novo Tópico ao Edital -->
+                <form id="add-edital-topic-form" class="grid grid-cols-1 sm:grid-cols-12 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200/70">
+                    <div class="sm:col-span-4">
+                        <input type="text" id="new-edital-subject" required placeholder="Disciplina (Ex.: Português)"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-indigo-600">
+                    </div>
+                    <div class="sm:col-span-6">
+                        <input type="text" id="new-edital-topic" required placeholder="Tópico do Edital (Ex.: Concordância Verbal e Nominal)"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-indigo-600">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <button type="submit" class="btn-bounce w-full h-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            <span>Incluir</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Tabela do Edital -->
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                <th class="py-3.5 px-4">Disciplina</th>
+                                <th class="py-3.5 px-4">Tópico do Edital</th>
+                                <th class="py-3.5 px-3 text-center">Teoria</th>
+                                <th class="py-3.5 px-3 text-center">Revisão</th>
+                                <th class="py-3.5 px-3 text-center">Questões</th>
+                                <th class="py-3.5 px-3 text-right">Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="edital-table-body" class="divide-y divide-slate-100 text-sm">
+                            <!-- Preenchido via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Metas Semanais, Notas de Simulados & Feedback do Mentor -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Checklist de Metas -->
+                <div class="lg:col-span-6 bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-display text-lg font-bold text-navy-900">Metas Definidas pelo Mentor</h3>
+                        <span id="st-tasks-counter" class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">0/0</span>
+                    </div>
+                    <div id="st-tasks-list" class="space-y-2.5">
+                        <!-- Preenchido via JS -->
+                    </div>
+                </div>
+
+                <!-- Notas de Simulados & Feedback Direto -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-3">
+                        <h3 class="font-display text-lg font-bold text-navy-900">Feedback do Mentor</h3>
+                        <div id="st-mentor-feedback" class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/80 text-sm text-slate-700 leading-relaxed">
+                            Aguardando primeira avaliação do mentor.
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-3">
+                        <h3 class="font-display text-lg font-bold text-navy-900">Histórico de Simulados</h3>
+                        <div id="st-scores-list" class="space-y-2">
+                            <!-- Preenchido via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VISÃO 3: BANCO DE QUESTÕES (ESTILO GRANDES PLATAFORMAS)               -->
+    <!-- ===================================================================== -->
+    <main id="view-questions" class="hidden flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 animate-fade-in space-y-6">
+        
+        <!-- Cabeçalho & Status do Aluno Vinculado -->
+        <div class="bg-navy-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">
+                    <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                    <span>Sistema de Treino de Alta Performance</span>
+                </div>
+                <h1 class="font-display text-2xl sm:text-3xl font-extrabold">Banco de Questões Comentadas</h1>
+                <p class="text-sm text-slate-300 mt-1">Resolva questões filtradas, elimine alternativas ("tesourinha") e contabilize automaticamente na sua ficha.</p>
+            </div>
+
+            <div class="bg-white/10 border border-white/15 rounded-2xl p-4 min-w-[240px]">
+                <span class="block text-[11px] uppercase tracking-wider text-slate-300 font-bold">Aluno Conectado</span>
+                <span id="qbank-linked-student" class="font-display font-bold text-sm text-amber-300 block mt-0.5">Modo Visitante (Sem vínculo)</span>
+                <button type="button" onclick="switchMainView('student')" class="text-[11px] text-indigo-300 hover:text-white underline mt-1">
+                    Vincular e-mail na Área do Aluno
+                </button>
+            </div>
+        </div>
+
+        <!-- Barra de Filtros -->
+        <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div class="sm:col-span-4">
+                <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Disciplina</label>
+                <select id="q-filter-subject" onchange="renderQuestionBank()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white outline-none focus:border-indigo-600">
+                    <option value="ALL">Todas as Disciplinas</option>
+                </select>
+            </div>
+            <div class="sm:col-span-3">
+                <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Banca</label>
+                <select id="q-filter-board" onchange="renderQuestionBank()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white outline-none focus:border-indigo-600">
+                    <option value="ALL">Todas as Bancas</option>
+                </select>
+            </div>
+            <div class="sm:col-span-5">
+                <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Palavra-chave no Enunciado</label>
+                <input type="text" id="q-filter-search" oninput="renderQuestionBank()" placeholder="Buscar termo, assunto ou código..."
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-indigo-600">
+            </div>
+        </div>
+
+        <!-- Lista de Questões -->
+        <div id="questions-list-container" class="space-y-6">
+            <!-- Renderizado dinamicamente via JS -->
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VISÃO 4: PAINEL DO MENTOR (LOGIN + ACOMPANHAMENTO + EXTRATOR IA)      -->
+    <!-- ===================================================================== -->
+    <main id="view-mentor" class="hidden flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 animate-fade-in">
+        
+        <!-- TELA DE LOGIN DO MENTOR -->
+        <div id="mentor-login-gate" class="max-w-md mx-auto my-8 bg-white rounded-3xl p-8 shadow-xl border border-slate-200/80 space-y-6">
+            <div class="text-center">
+                <div class="w-14 h-14 rounded-2xl bg-navy-900 text-amber-400 flex items-center justify-center mx-auto mb-3 shadow-md">
+                    <i data-lucide="lock" class="w-7 h-7"></i>
+                </div>
+                <h2 class="font-display text-2xl font-extrabold text-navy-900">Acesso Restrito ao Mentor</h2>
+                <p class="text-sm text-slate-500 mt-1">Autentique-se para gerenciar mentorados, analisar desempenho e extrair questões.</p>
+            </div>
+
+            <form id="mentor-login-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">E-mail do Mentor</label>
+                    <input type="email" id="mentor-login-email" required placeholder="mentor@mentoria.com"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-600 outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Senha</label>
+                    <input type="password" id="mentor-login-password" required placeholder="••••••"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-600 outline-none text-sm">
+                </div>
+                <button type="submit" class="btn-bounce w-full py-3.5 rounded-xl bg-navy-900 hover:bg-indigo-600 text-white font-bold text-sm shadow-lg">
+                    Entrar no Painel do Mentor
+                </button>
+            </form>
+
+            <p id="mentor-login-hint" class="pt-3 border-t border-slate-100 text-xs text-slate-500 leading-relaxed"></p>
+        </div>
+
+        <!-- CONTEÚDO AUTENTICADO DO PAINEL DO MENTOR -->
+        <div id="mentor-authenticated-area" class="hidden space-y-8 animate-fade-in">
+            
+            <!-- Topo do Painel + Abas Internas do Mentor -->
+            <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Sessão Autenticada</span>
+                    <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900">Central de Comando do Mentor</h1>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="mentor-subtab-students" onclick="switchMentorSubTab('students')"
+                        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white transition-all">
+                        Mentorados & Quadro de Questões
+                    </button>
+                    <button type="button" id="mentor-subtab-extractor" onclick="switchMentorSubTab('extractor')"
+                        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all flex items-center gap-1.5">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-indigo-600"></i>
+                        <span>Extrator de Questões (PDF)</span>
+                    </button>
+                    <button type="button" onclick="logoutMentor()"
+                        class="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-50 text-rose-600 hover:bg-rose-100 transition-all flex items-center gap-1.5">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                        <span>Sair</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- SUB-ABA A: MENTORADOS + QUADRO DE ACOMPANHAMENTO DE QUESTÕES -->
+            <div id="mentor-panel-students" class="space-y-8">
+                
+                <!-- KPIs Gerais -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm">
+                        <span class="text-xs font-bold uppercase text-slate-400">Total de Alunos</span>
+                        <p id="kpi-total-students" class="font-display text-3xl font-extrabold text-navy-900 mt-1">0</p>
+                    </div>
+                    <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm">
+                        <span class="text-xs font-bold uppercase text-slate-400">Evolução Média</span>
+                        <p id="kpi-avg-progress" class="font-display text-3xl font-extrabold text-indigo-600 mt-1">0%</p>
+                    </div>
+                    <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm">
+                        <span class="text-xs font-bold uppercase text-slate-400">Questões Resolvidas (Turma)</span>
+                        <p id="kpi-total-questions" class="font-display text-3xl font-extrabold text-emerald-600 mt-1">0</p>
+                    </div>
+                    <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm">
+                        <span class="text-xs font-bold uppercase text-slate-400">Banco de Questões</span>
+                        <p id="kpi-bank-size" class="font-display text-3xl font-extrabold text-amber-600 mt-1">0</p>
+                    </div>
+                </div>
+
+                <!-- Quadro Comparativo de Desempenho em Questões por Aluno -->
+                <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-sm space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h2 class="font-display text-xl font-bold text-navy-900">Quadro de Acompanhamento de Questões & Estudo</h2>
+                            <p class="text-xs text-slate-500">Visão consolidada de horas líquidas, cobertura do edital, questões feitas, acertos, erros e aproveitamento.</p>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                    <th class="py-3.5 px-4">Aluno</th>
+                                    <th class="py-3.5 px-3 text-center">Tempo Líquido</th>
+                                    <th class="py-3.5 px-3 text-center">Edital</th>
+                                    <th class="py-3.5 px-3 text-center">Questões</th>
+                                    <th class="py-3.5 px-3 text-center text-emerald-600">Acertos</th>
+                                    <th class="py-3.5 px-3 text-center text-rose-600">Erros</th>
+                                    <th class="py-3.5 px-3 text-center">Aproveitamento</th>
+                                    <th class="py-3.5 px-4 text-right">Gerenciar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="mentor-questions-board-body" class="divide-y divide-slate-100 text-sm">
+                                <!-- Preenchido via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Cards Individuais de Gestão dos Mentorados -->
+                <div class="space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <h2 class="font-display text-xl font-bold text-navy-900">Fichas Individuais dos Mentorados</h2>
+                        <input type="text" id="mentor-search-student" oninput="renderMentorDashboard()" placeholder="Filtrar aluno por nome ou objetivo..."
+                            class="px-4 py-2 rounded-xl border border-slate-200 text-sm bg-white outline-none focus:border-indigo-600 min-w-[260px]">
+                    </div>
+
+                    <div id="mentor-students-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                        <!-- Cards dos alunos via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-ABA B: EXTRATOR INTELIGENTE DE QUESTÕES PARA O BANCO -->
+            <div id="mentor-panel-extractor" class="hidden space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    
+                    <!-- Coluna Esquerda: Extração de questões a partir de PDF -->
+                    <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-sm space-y-4">
+                        <div class="flex items-center gap-2 text-indigo-600 font-bold text-xs uppercase tracking-wider">
+                            <i data-lucide="file-text" class="w-4 h-4"></i>
+                            <span>Extrator de Questões a partir de PDF</span>
+                        </div>
+                        <h2 class="font-display text-xl font-extrabold text-navy-900">Envie o PDF da prova</h2>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            O PDF é lido no seu navegador e não é enviado a nenhum servidor. O extrator identifica enunciados, alternativas A-E, questões Certo/Errado e o gabarito (na questão ou em lista no fim da prova).
+                        </p>
+
+                        <label id="pdf-drop-zone" for="pdf-file-input" class="block cursor-pointer rounded-2xl border-2 border-dashed border-slate-300 hover:border-indigo-500 bg-slate-50 p-6 text-center transition-colors">
+                            <i data-lucide="upload-cloud" class="w-8 h-8 mx-auto text-indigo-600"></i>
+                            <span id="pdf-file-label" class="block text-sm font-semibold text-slate-700 mt-2">Clique ou arraste o PDF aqui</span>
+                            <span class="block text-[11px] text-slate-400 mt-0.5">Apenas arquivos .pdf</span>
+                            <input type="file" id="pdf-file-input" accept="application/pdf,.pdf" class="hidden">
+                        </label>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Disciplina padrão</label>
+                                <input type="text" id="extractor-default-subject" placeholder="Ex.: Português" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-indigo-600">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Banca / Ano padrão</label>
+                                <input type="text" id="extractor-default-board" placeholder="Ex.: FGV - 2025" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-indigo-600">
+                            </div>
+                        </div>
+
+                        <div class="space-y-2.5 text-xs text-slate-600">
+                            <label class="flex items-start gap-2 cursor-pointer">
+                                <input type="checkbox" id="extractor-use-ocr" class="mt-0.5 w-4 h-4 accent-indigo-600">
+                                <span>PDF escaneado (imagem): aplicar OCR nas páginas sem texto. Mais lento.</span>
+                            </label>
+                            <label class="flex items-start gap-2 cursor-pointer">
+                                <input type="checkbox" id="extractor-use-ai" class="mt-0.5 w-4 h-4 accent-indigo-600">
+                                <span>Refinar com IA (Gemini). O texto do PDF é enviado ao Google; exige chave de API própria.</span>
+                            </label>
+                            <input type="password" id="extractor-gemini-key" placeholder="Chave de API do Gemini (fica só neste navegador)" autocomplete="off" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-indigo-600">
+                        </div>
+
+                        <details class="rounded-2xl border border-slate-200 p-3">
+                            <summary class="text-xs font-bold text-slate-600 cursor-pointer">Ou cole o texto das questões</summary>
+                            <textarea id="raw-question-extractor-input" rows="6" placeholder="Questão 1&#10;Enunciado...&#10;A) ...&#10;B) ...&#10;Gabarito: A"
+                                class="w-full mt-3 p-3 rounded-xl border border-slate-200 focus:border-indigo-600 outline-none text-sm"></textarea>
+                        </details>
+
+                        <p id="extractor-status" class="text-xs text-slate-500 min-h-[1rem]"></p>
+
+                        <button type="button" id="btn-run-extractor" onclick="runExtractor()"
+                            class="btn-bounce w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-indigo-600 to-navy-900 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg disabled:opacity-60">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            <span>Extrair questões</span>
+                        </button>
+                    </div>
+
+                    <!-- Coluna Direita: Cadastro Manual / Revisão antes de publicar no Banco -->
+                    <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-sm space-y-4">
+                        <h2 class="font-display text-xl font-extrabold text-navy-900">Adicionar Questão Diretamente ao Banco</h2>
+                        <form id="manual-question-create-form" class="space-y-3">
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Disciplina *</label>
+                                    <input type="text" id="mq-subject" required placeholder="Ex.: Português" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Banca / Ano *</label>
+                                    <input type="text" id="mq-board" required placeholder="Ex.: FGV - 2025" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Enunciado *</label>
+                                <textarea id="mq-statement" rows="3" required placeholder="Digite o enunciado da questão..." class="w-full p-3 rounded-xl border border-slate-200 text-sm"></textarea>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <input type="text" id="mq-opt-a" required placeholder="Alternativa A *" class="px-3 py-2 rounded-xl border border-slate-200 text-xs">
+                                <input type="text" id="mq-opt-b" required placeholder="Alternativa B *" class="px-3 py-2 rounded-xl border border-slate-200 text-xs">
+                                <input type="text" id="mq-opt-c" required placeholder="Alternativa C *" class="px-3 py-2 rounded-xl border border-slate-200 text-xs">
+                                <input type="text" id="mq-opt-d" required placeholder="Alternativa D *" class="px-3 py-2 rounded-xl border border-slate-200 text-xs">
+                                <input type="text" id="mq-opt-e" placeholder="Alternativa E (opcional)" class="px-3 py-2 rounded-xl border border-slate-200 text-xs">
+                                <select id="mq-correct" class="px-3 py-2 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 font-bold text-xs">
+                                    <option value="A">Gabarito: Letra A</option>
+                                    <option value="B">Gabarito: Letra B</option>
+                                    <option value="C">Gabarito: Letra C</option>
+                                    <option value="D">Gabarito: Letra D</option>
+                                    <option value="E">Gabarito: Letra E</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Comentário / Explicação do Gabarito</label>
+                                <textarea id="mq-explanation" rows="2" placeholder="Explique por que a alternativa está correta..." class="w-full p-3 rounded-xl border border-slate-200 text-xs"></textarea>
+                            </div>
+
+                            <button type="submit" class="btn-bounce w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">
+                                Publicar no Banco de Questões
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Preview das Questões Extraídas pela IA -->
+                <div id="extracted-preview-section" class="hidden bg-white rounded-3xl p-6 border border-indigo-200 shadow-sm space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h3 class="font-display text-lg font-extrabold text-navy-900">Questões Extraídas Prontas para Revisão</h3>
+                            <p class="text-xs text-slate-500">Confira os itens extraídos abaixo e clique em salvar todos no banco oficial.</p>
+                        </div>
+                        <button type="button" onclick="saveAllExtractedQuestionsToBank()" class="btn-bounce px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center gap-2">
+                            <i data-lucide="database" class="w-4 h-4"></i>
+                            <span>Salvar Todas no Banco</span>
+                        </button>
+                    </div>
+                    <div id="extracted-preview-list" class="space-y-3"></div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DE EDIÇÃO DO ALUNO PELO MENTOR                                  -->
+    <!-- ===================================================================== -->
+    <div id="mentor-edit-modal" class="hidden fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 my-8 space-y-6 animate-fade-in">
+            <div class="flex items-start justify-between border-b border-slate-100 pb-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Acompanhamento Individual</span>
+                    <h3 id="modal-student-name" class="font-display text-2xl font-extrabold text-navy-900">Nome do Aluno</h3>
+                    <p id="modal-student-meta" class="text-xs text-slate-500 mt-0.5">E-mail • WhatsApp • Objetivo</p>
+                </div>
+                <button type="button" onclick="closeMentorEditModal()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="space-y-5 max-h-[70vh] overflow-y-auto pr-1">
+                <!-- Status & Progresso Geral -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Status da Mentoria</label>
+                        <select id="modal-status-select" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+                            <option value="Novo Diagnóstico">Novo Diagnóstico</option>
+                            <option value="Em Andamento">Em Andamento</option>
+                            <option value="Reta Final">Reta Final</option>
+                            <option value="Aprovado / Concluído">Aprovado / Concluído</option>
+                        </select>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs font-bold uppercase text-slate-600 mb-1">
+                            <span>Evolução Geral</span>
+                            <span id="modal-progress-label" class="text-indigo-600">0%</span>
+                        </div>
+                        <input type="range" id="modal-progress-range" min="0" max="100" value="0"
+                            oninput="document.getElementById('modal-progress-label').textContent = this.value + '%'"
+                            class="w-full accent-indigo-600 mt-2">
+                    </div>
+                </div>
+
+                <!-- Feedback Direto -->
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Feedback & Orientação Semanal</label>
+                    <textarea id="modal-feedback-input" rows="3" placeholder="Escreva orientações personalizadas que aparecerão na Área do Aluno..."
+                        class="w-full p-3.5 rounded-2xl border border-slate-200 text-sm outline-none focus:border-indigo-600"></textarea>
+                </div>
+
+                <!-- Gerenciar Metas Semanais -->
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 space-y-3">
+                    <label class="block text-xs font-bold uppercase text-slate-700">Metas Semanais do Aluno</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="modal-new-task-input" placeholder="Nova meta (Ex.: Resolver 50 questões de Português)..."
+                            class="flex-grow px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm">
+                        <button type="button" onclick="addTaskInModal()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs">Adicionar</button>
+                    </div>
+                    <div id="modal-tasks-list" class="space-y-2"></div>
+                </div>
+
+                <!-- Lançar Nota de Simulado -->
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 space-y-3">
+                    <label class="block text-xs font-bold uppercase text-slate-700">Lançar Nota de Simulado</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                        <input type="text" id="modal-score-title" placeholder="Ex.: Simulado Geral 01" class="sm:col-span-6 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
+                        <input type="text" id="modal-score-value" placeholder="Nota (Ex.: 82% ou 41/50)" class="sm:col-span-4 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
+                        <button type="button" onclick="addScoreInModal()" class="sm:col-span-2 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs">Lançar</button>
+                    </div>
+                    <div id="modal-scores-list" class="space-y-1.5"></div>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+                <button type="button" onclick="closeMentorEditModal()" class="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-bold text-sm">Cancelar</button>
+                <button type="button" onclick="saveMentorModalChanges()" class="btn-bounce px-6 py-2.5 rounded-xl bg-navy-900 hover:bg-indigo-600 text-white font-bold text-sm shadow-md">
+                    Salvar Alterações
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TOAST DE NOTIFICAÇÃO                                                  -->
+    <!-- ===================================================================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- LÓGICA DA APLICAÇÃO + FIREBASE + GEMINI API                           -->
+    <!-- ===================================================================== -->
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
